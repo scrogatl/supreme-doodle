@@ -45,7 +45,11 @@ spec:
         - name: DB_PASSWORD
           value: "doodle"
         - name: SLOW_QUERY_PCT
-          value: "10"
+          value: "100"
+        - name: REPORT_LOCK_PCT
+          value: "2"
+        - name: REPORT_LOCK_SECONDS
+          value: "30"
         ports:
         - containerPort: 5100
           name: application

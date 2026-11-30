@@ -83,7 +83,9 @@ services:
       - DB_NAME=weather
       - DB_USER=doodle
       - DB_PASSWORD=doodle
-      - SLOW_QUERY_PCT=10
+      - SLOW_QUERY_PCT=100
+      - REPORT_LOCK_PCT=2
+      - REPORT_LOCK_SECONDS=30
     depends_on:
       mysql:
         condition: service_healthy
@@ -104,7 +106,9 @@ services:
       - DB_NAME=weather
       - DB_USER=doodle
       - DB_PASSWORD=doodle
-      - SLOW_QUERY_PCT=10
+      - SLOW_QUERY_PCT=100
+      - REPORT_LOCK_PCT=2
+      - REPORT_LOCK_SECONDS=30
     depends_on:
       mysql:
         condition: service_healthy

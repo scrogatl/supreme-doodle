@@ -44,9 +44,13 @@ keeps adding new readings. On each `/weatherforecast` request a service:
 
 1. picks a random station (`ORDER BY RAND()`, on purpose)
 2. reads its latest observation and its 24h high/low
-3. on `SLOW_QUERY_PCT`% of requests (default 10), also runs a slow "anomaly"
-   query: a correlated subquery on an unindexed column (around 1s)
-4. inserts a row into `forecast_requests`
+3. on `SLOW_QUERY_PCT`% of requests (default 100), also runs a slow "anomaly"
+   query: a correlated subquery on an unindexed column (1-2s)
+4. on `REPORT_LOCK_PCT`% of requests (default 2), acts as a reporting job: locks
+   the last hour of `forecast_requests` with `SELECT ... FOR UPDATE` and holds the
+   lock for `REPORT_LOCK_SECONDS` (default 30). Under `REPEATABLE-READ` that also
+   blocks new inserts, so step 5 waits in every other request until it commits.
+5. inserts a row into `forecast_requests`
 
 Connection settings: `DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USER`/`DB_PASSWORD`
 (defaults `mysql`/`3306`/`weather`/`doodle`/`doodle`). The monitoring user is
