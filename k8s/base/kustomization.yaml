@@ -1,6 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - deployments/05-mysql.yaml
   - deployments/10-world.yaml
   - deployments/15-world-ruby.yaml
   - deployments/20-hello.yaml
@@ -8,8 +9,14 @@ resources:
   - deployments/25-weather.yaml
   - deployments/30_frontend.yaml
   - deployments/40-loadgen.yaml
+  - services/05-mysql.yaml
   - services/10-world.yaml
   - services/15-world-ruby.yaml
   - services/20-hello.yaml
   - services/25-weather.yaml
   - services/29-frontend-service.yaml
+configMapGenerator:
+  - name: mysql-initdb
+    namespace: supreme-doodle
+    files:
+      - 01-weather.sql=mysql/initdb.sql
