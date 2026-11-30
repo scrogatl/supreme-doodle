@@ -1,0 +1,33 @@
+# The nri-mysql integration runs in the newrelic namespace, so both sides use the
+# service FQDN. APM and nri-mysql must report the same host:port for DB360 to link.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather
+  namespace: supreme-doodle
+spec:
+  template:
+    metadata:
+      labels:
+        # NEW_RELIC_APP_NAME comes from this label (see newrelic-instrumentation-dotnet.yaml).
+        app.kubernetes.io/name: doodle-weather
+    spec:
+      containers:
+      - name: weather
+        env:
+        - name: DB_HOST
+          value: mysql.supreme-doodle.svc.cluster.local
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doodle-weather-java
+  namespace: supreme-doodle
+spec:
+  template:
+    spec:
+      containers:
+      - name: doodle-weather-java
+        env:
+        - name: DB_HOST
+          value: mysql.supreme-doodle.svc.cluster.local

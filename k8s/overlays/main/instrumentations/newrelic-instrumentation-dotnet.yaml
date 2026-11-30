@@ -1,0 +1,21 @@
+apiVersion: newrelic.com/v1beta2
+kind: Instrumentation
+metadata:
+  name: newrelic-instrumentation-dotnet
+  namespace: newrelic
+spec:
+  agent:
+    language: dotnet
+    image: newrelic/newrelic-dotnet-init:latest
+    env:
+      - name: NEW_RELIC_APP_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.labels['app.kubernetes.io/name']
+  containerSelector:
+      imageSelector:
+        matchExpressions:
+          - key: url
+            operator: In
+            values: ["ghcr.io/scrogatl/doodle-weather:plain",
+             "ghcr.io/scrogatl/doodle-weather:main"]

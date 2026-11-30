@@ -55,6 +55,15 @@ monitoring. The `newrelic` compose flavor also runs the infrastructure agent wit
 `nri-mysql` (`docker/newrelic/nri-mysql.yml`). In k8s, MySQL uses `emptyDir`
 storage, so the database is re-seeded whenever the pod restarts.
 
+For DB360 in k8s, use the `main` overlay. It instruments both weather services,
+including .NET, and points them at `mysql.supreme-doodle.svc.cluster.local`, the
+same host that `nri-mysql` monitors. Then add MySQL monitoring to your nri-bundle
+release:
+```
+helm upgrade --install newrelic-bundle newrelic/nri-bundle -n newrelic \
+  -f <your-values.yaml> -f k8s/overlays/main/extras/nri-mysql-values.yaml
+```
+
 ### Deploy on local Docker  ###
 ```
 cd docker
