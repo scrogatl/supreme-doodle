@@ -80,6 +80,20 @@ services:
       - OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true
     command: ["opentelemetry-instrument", "flask", "run", "--host=0.0.0.0", "-p 5000"]
 
+  ui:
+    build:
+      target: otel
+    image: doodle-ui:otel
+    environment:
+      - OTEL_SERVICE_NAME=ui-otel-docker-test
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://nrdot-collector:4317
+      - OTEL_EXPORTER_OTLP_INSECURE=true
+      - OTEL_LOGS_EXPORTER=otlp
+      - OTEL_TRACES_EXPORTER=otlp
+      - OTEL_METRICS_EXPORTER=otlp
+      - OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true
+    command: ["opentelemetry-instrument", "flask", "run", "--host=0.0.0.0", "-p 5300"]
+
   weather-java:
     build:
       target: otel

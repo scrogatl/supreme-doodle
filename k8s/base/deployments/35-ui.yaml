@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doodle-ui
+  namespace: supreme-doodle
+  labels:
+    app.kubernetes.io/name: doodle-ui
+    app.kubernetes.io/instance: ui-instance
+    app.kubernetes.io/part-of: helloworld
+    app.kubernetes.io/managed-by: kubectl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: doodle-ui
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: doodle-ui
+        app.kubernetes.io/instance: ui-instance
+        app.kubernetes.io/part-of: helloworld
+        app.kubernetes.io/managed-by: kubectl
+    spec:
+      containers:
+      - name: doodle-ui
+        image: ghcr.io/scrogatl/doodle-ui:plain
+        imagePullPolicy: Always
+        env:
+        - name: FRONTEND_URL
+          value: "http://doodle-frontend:5000"
+        - name: HELLO_URL
+          value: "http://doodle-hello:5001"
+        - name: WEATHER_URL
+          value: "http://doodle-weather:5100"
+        - name: WEATHER_JAVA_URL
+          value: "http://doodle-weather-java:5100"
+        - name: LOADGEN_URL
+          value: "http://doodle-loadgen:5200"
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        ports:
+        - containerPort: 5300
+          name: application
+          protocol: TCP

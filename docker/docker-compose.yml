@@ -155,6 +155,29 @@ services:
       - PYTHONUNBUFFERED=1
       - SHARD=docker-local
 
+  # Browser demo UI: http://localhost:5300
+  ui:
+    build:
+      context: ../../gitops-doodle-ui
+      target: plain
+      secrets:
+        - extra_ca
+    image: doodle-ui:plain
+    container_name: ui
+    ports:
+      - "5300:5300"
+    environment:
+      - FRONTEND_URL=http://frontend:5000
+      - HELLO_URL=http://hello:5001
+      - WEATHER_URL=http://weather:5100
+      - WEATHER_JAVA_URL=http://weather-java:5100
+      - LOADGEN_URL=http://loadgen:5200
+      - PYTHONUNBUFFERED=1
+      - SHARD=docker-local
+      # - NR_TRACE_URL=https://one.newrelic.com/...{trace_id}...
+    depends_on:
+      - frontend
+
 # Optional CA bundle trusted during image builds, for networks that intercept TLS.
 #   export EXTRA_CA_FILE=$PWD/certs/extra-ca.pem
 # Unset = empty file = no-op. Put the PEM in docker/certs/ (gitignored).
