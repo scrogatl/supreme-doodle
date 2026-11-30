@@ -56,18 +56,20 @@ monitoring. The `newrelic` compose flavor also runs the infrastructure agent wit
 storage, so the database is re-seeded whenever the pod restarts.
 
 For DB360 in k8s, use the `main` overlay. It instruments both weather services,
-including .NET, and points them at `mysql.supreme-doodle.svc.cluster.local`, the
-same host that `nri-mysql` monitors. Then add MySQL monitoring to your existing
-nri-bundle release, from the repo root:
+including .NET, and points them at `mysql.supreme-doodle.svc.cluster.local`.
+MySQL itself is monitored by New Relic's `mysql-otel` chart: an NRDOT collector
+with the `nrmysql` receiver, pointed at that same host. It reuses nri-bundle's
+license secret in the `newrelic` namespace. From the repo root:
 ```
-helm list -n newrelic                    # release name; newrelic-bundle from the guided install
-helm upgrade newrelic-bundle newrelic/nri-bundle -n newrelic \
-  --reuse-values -f k8s/overlays/main/extras/nri-mysql-values.yaml
+helm upgrade --install mysql-otel newrelic/mysql-otel -n newrelic \
+  -f k8s/overlays/main/extras/mysql-otel-values.yaml
 ```
-`--reuse-values` keeps the release's current settings, which the guided install
-sets with `--set` flags, and merges the MySQL integration into them. When the
-upgrade also moves to a newer chart version, use `--reset-then-reuse-values`
-(Helm 3.14+) so the new chart's defaults apply.
+If nri-bundle also runs `nri-mysql`, remove it so the database reports only
+through NRDOT:
+```
+helm upgrade newrelic-bundle newrelic/nri-bundle -n newrelic --reuse-values \
+  --set 'newrelic-infrastructure.integrations.mysql-config\.yml=null'
+```
 
 ### Deploy on local Docker  ###
 ```

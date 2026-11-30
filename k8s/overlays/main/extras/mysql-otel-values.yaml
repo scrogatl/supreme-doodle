@@ -1,0 +1,22 @@
+# newrelic/mysql-otel Helm values: an NRDOT collector with the nrmysql receiver,
+# which feeds DB360. Install command: README, "Weather database (MySQL)".
+mysql:
+  topology: self-hosted
+  # advanced = New Relic's full DB360 MySQL config (71 metrics, query performance).
+  configProfile: advanced
+  # Must match DB_HOST in ../patches/weather-mysql.yaml so DB360 links the APM services.
+  server: mysql.supreme-doodle.svc.cluster.local
+  # Demo credentials, created by k8s/base/mysql/initdb.sql.
+  username: newrelic
+  password: newrelic
+
+otlpEndpoint: otlp.nr-data.net:4317
+
+# The license secret nri-bundle already maintains in the newrelic namespace.
+customSecretName: newrelic-bundle-newrelic-infrastructure-license
+customSecretLicenseKey: licenseKey
+
+additionalReceiverConfig:
+  tls:
+    # mysql:8.4 serves only its auto-generated self-signed certificate.
+    insecure_skip_verify: true

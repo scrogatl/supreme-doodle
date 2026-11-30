@@ -1,5 +1,5 @@
-# The nri-mysql integration runs in the newrelic namespace, so both sides use the
-# service FQDN. APM and nri-mysql must report the same host:port for DB360 to link.
+# The mysql-otel collector runs in the newrelic namespace, so both sides use the
+# service FQDN. APM and the collector must report the same host:port for DB360 to link.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
