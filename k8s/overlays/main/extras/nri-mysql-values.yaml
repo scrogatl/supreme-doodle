@@ -1,7 +1,5 @@
-# nri-bundle Helm values: MySQL monitoring for DB360. Layer on top of your existing
-# nri-bundle values (Helm merges the maps):
-#   helm upgrade --install newrelic-bundle newrelic/nri-bundle -n newrelic \
-#     -f <your-values.yaml> -f extras/nri-mysql-values.yaml
+# nri-bundle Helm values: MySQL monitoring for DB360, merged into an existing
+# nri-bundle release. Install command: README, "Weather database (MySQL)".
 newrelic-infrastructure:
   integrations:
     mysql-config.yml:
