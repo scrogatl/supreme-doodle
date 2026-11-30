@@ -1,0 +1,19 @@
+# New Relic MySQL integration for the weather database (docker-compose.newrelic.yml).
+# APM agents report the datastore as mysql:3306, and nri-mysql monitors the same
+# host:port, so New Relic can link the weather services to the database entity.
+integrations:
+  - name: nri-mysql
+    env:
+      HOSTNAME: mysql
+      PORT: 3306
+      USERNAME: newrelic
+      PASSWORD: newrelic
+      REMOTE_MONITORING: true
+      EXTENDED_METRICS: true
+      EXTENDED_INNODB_METRICS: true
+      ENABLE_QUERY_MONITORING: true
+    interval: 15s
+    labels:
+      env: docker-local
+      role: weather-db
+    inventory_source: config/mysql

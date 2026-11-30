@@ -34,6 +34,18 @@ spec:
           value: "blue"
         - name: PYTHONUNBUFFERED
           value: "1"
+        - name: DB_HOST
+          value: "mysql"
+        - name: DB_PORT
+          value: "3306"
+        - name: DB_NAME
+          value: "weather"
+        - name: DB_USER
+          value: "doodle"
+        - name: DB_PASSWORD
+          value: "doodle"
+        - name: SLOW_QUERY_PCT
+          value: "10"
         ports:
         - containerPort: 5100
           name: application

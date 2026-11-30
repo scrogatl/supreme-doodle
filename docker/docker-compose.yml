@@ -78,6 +78,15 @@ services:
     environment:
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=weather
+      - DB_USER=doodle
+      - DB_PASSWORD=doodle
+      - SLOW_QUERY_PCT=10
+    depends_on:
+      mysql:
+        condition: service_healthy
 
   weather-java:
     build:
@@ -90,7 +99,44 @@ services:
     environment:
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=weather
+      - DB_USER=doodle
+      - DB_PASSWORD=doodle
+      - SLOW_QUERY_PCT=10
+    depends_on:
+      mysql:
+        condition: service_healthy
 
+
+  # Weather database for weather / weather-java. Seeded on first start by
+  # ../k8s/base/mysql/initdb.sql (stations, 30 days of hourly observations,
+  # an hourly event that keeps adding readings, and a `newrelic` monitoring user).
+  # performance_schema consumers are on for query-level monitoring.
+  mysql:
+    image: mysql:8.4
+    container_name: mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=doodle-root
+    command:
+      - --performance-schema-instrument=wait/%=ON
+      - --performance-schema-consumer-events-waits-current=ON
+      - --performance-schema-consumer-events-waits-history=ON
+      - --performance-schema-consumer-events-waits-history-long=ON
+      - --performance-schema-consumer-events-statements-history=ON
+      - --performance-schema-consumer-events-statements-history-long=ON
+      - --performance-schema-consumer-events-statements-cpu=ON
+    volumes:
+      - ../k8s/base/mysql/initdb.sql:/docker-entrypoint-initdb.d/01-weather.sql:ro
+    ports:
+      - "3306:3306"
+    healthcheck:
+      # TCP ping only succeeds once init scripts have finished and the real server is up.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pdoodle-root"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
   
   loadgen:
     build:

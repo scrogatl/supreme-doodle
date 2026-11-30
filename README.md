@@ -23,13 +23,37 @@ This repo is for my testing of kubernetes platforms
    hello           world / world-ruby
      │              (split by RUBY_WORLD %)
      ▼
-  weather
+  weather / weather-java
+     │
+     ▼
+   mysql
 ```
 
 `loadgen` polls `frontend` in a loop. `frontend` calls `hello`, then randomly
 picks `world` (Python) or `world-ruby` (Ruby) per request. `hello` randomly
 calls `weather`, randomly aborts with an HTTP 500, or just returns - all
 three are intentional, configurable fault-injection points, not bugs.
+
+### Weather database (MySQL)
+
+Both weather services read and write a MySQL 8.4 `weather` database so New
+Relic can link the APM services to the database entity. The schema and seed
+data are in `k8s/base/mysql/initdb.sql`, which both docker compose and k8s use:
+20 stations, 30 days of hourly observations, and an hourly MySQL event that
+keeps adding new readings. On each `/weatherforecast` request a service:
+
+1. picks a random station (`ORDER BY RAND()`, on purpose)
+2. reads its latest observation and its 24h high/low
+3. on `SLOW_QUERY_PCT`% of requests (default 10), also runs a slow "anomaly"
+   query: a correlated subquery on an unindexed column (around 1s)
+4. inserts a row into `forecast_requests`
+
+Connection settings: `DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USER`/`DB_PASSWORD`
+(defaults `mysql`/`3306`/`weather`/`doodle`/`doodle`). The monitoring user is
+`newrelic`/`newrelic`, and performance_schema consumers are on for query
+monitoring. The `newrelic` compose flavor also runs the infrastructure agent with
+`nri-mysql` (`docker/newrelic/nri-mysql.yml`). In k8s, MySQL uses `emptyDir`
+storage, so the database is re-seeded whenever the pod restarts.
 
 ### Deploy on local Docker  ###
 ```

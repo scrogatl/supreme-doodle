@@ -39,3 +39,17 @@ services:
     image: doodle-weather-java:newrelic
     environment:
       - NEW_RELIC_APP_NAME=doodle-weather-java
+
+  # Infrastructure agent running only the MySQL integration (see newrelic/nri-mysql.yml).
+  newrelic-infra:
+    image: newrelic/infrastructure-bundle:latest
+    container_name: newrelic-infra
+    environment:
+      - NRIA_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
+      - NRIA_DISPLAY_NAME=doodle-docker-infra
+      - NRIA_IS_FORWARD_ONLY=true   # integrations only; no host samplers
+    volumes:
+      - ./newrelic/nri-mysql.yml:/etc/newrelic-infra/integrations.d/nri-mysql.yml:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
