@@ -31,3 +31,13 @@ spec:
         env:
         - name: DB_HOST
           value: mysql.supreme-doodle.svc.cluster.local
+        - name: NEWRELIC_FILE
+          value: /etc/newrelic/newrelic.yml
+        volumeMounts:
+        - name: newrelic-config
+          mountPath: /etc/newrelic
+          readOnly: true
+      volumes:
+      - name: newrelic-config
+        configMap:
+          name: newrelic-java-config

@@ -1,0 +1,11 @@
+# Java agent settings for doodle-weather-java, mounted via NEWRELIC_FILE.
+# App name and license key come from the k8s agents operator's env vars, which
+# take precedence over this file.
+common:
+  transaction_tracer:
+    # Prepends /*nr_service_guid="..."*/ to each SQL statement so the DB360 MySQL
+    # receiver can attribute sessions to this service. Java agent 9.5.0 reads this
+    # setting as a string from env vars and system properties, which silently
+    # disables it, so it has to come from a YAML file.
+    sql_metadata_comments:
+      enabled: true

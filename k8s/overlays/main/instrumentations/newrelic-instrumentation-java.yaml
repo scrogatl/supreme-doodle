@@ -12,10 +12,6 @@ spec:
         valueFrom:
           fieldRef:
             fieldPath: metadata.labels['app.kubernetes.io/name']
-      # Prepends /* nr_service_guid="..." */ to each SQL statement, so the DB360
-      # MySQL receiver can attribute database sessions to this APM service.
-      - name: NEW_RELIC_TRANSACTION_TRACER_SQL_METADATA_COMMENTS_ENABLED
-        value: "true"
   # podLabelSelector:
   #   matchExpressions:
   #     - key: "app.kubernetes.io/name"

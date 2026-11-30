@@ -8,3 +8,8 @@ resources:
   - instrumentations/newrelic-instrumentation-ruby.yaml
 patches:
   - path: patches/weather-mysql.yaml
+configMapGenerator:
+  - name: newrelic-java-config
+    namespace: supreme-doodle
+    files:
+      - newrelic.yml=config/newrelic-java.yml
