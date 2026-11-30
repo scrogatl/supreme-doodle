@@ -1,0 +1,16 @@
+# The Python agent injected into doodle-ui (see newrelic-instrumentation-python.yaml) adds the
+# New Relic Browser loader to every HTML response, so the page shows up in Browser and its fetch
+# calls join the backend traces. Only the UI serves HTML, so this is set here and not on the shared CRD.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doodle-ui
+  namespace: supreme-doodle
+spec:
+  template:
+    spec:
+      containers:
+      - name: doodle-ui
+        env:
+        - name: NEW_RELIC_BROWSER_MONITORING_AUTO_INSTRUMENT
+          value: "true"
