@@ -8,27 +8,39 @@
 # unset to keep the default names. Set it in the shell or in docker/.env.
 services:
   world:
-    image: ghcr.io/scrogatl/doodle-world:newrelic
+    build:
+      target: newrelic
+    image: doodle-world:newrelic
     environment:
       - NEW_RELIC_APP_NAME=doodle-world${NR_APP_NAME_SUFFIX:-}
   world-ruby:
-    image: ghcr.io/scrogatl/doodle-world-ruby:newrelic
+    build:
+      target: newrelic
+    image: doodle-world-ruby:newrelic
     environment:
       - NEW_RELIC_APP_NAME=doodle-world-ruby${NR_APP_NAME_SUFFIX:-}
   hello:
-    image: ghcr.io/scrogatl/doodle-hello:newrelic
+    build:
+      target: newrelic
+    image: doodle-hello:newrelic
     environment:
       - NEW_RELIC_APP_NAME=doodle-hello${NR_APP_NAME_SUFFIX:-}
   frontend:
-    image: ghcr.io/scrogatl/doodle-frontend:newrelic
+    build:
+      target: newrelic
+    image: doodle-frontend:newrelic
     environment:
       - NEW_RELIC_APP_NAME=doodle-frontend${NR_APP_NAME_SUFFIX:-}
   weather:
-    image: ghcr.io/scrogatl/doodle-weather:newrelic
+    build:
+      target: newrelic
+    image: doodle-weather:newrelic
     environment:
       - NEW_RELIC_APP_NAME=doodle-weather${NR_APP_NAME_SUFFIX:-}
   weather-java:
-    image: ghcr.io/scrogatl/doodle-weather-java:newrelic
+    build:
+      target: newrelic
+    image: doodle-weather-java:newrelic
     environment:
       - NEW_RELIC_APP_NAME=doodle-weather-java${NR_APP_NAME_SUFFIX:-}
 
