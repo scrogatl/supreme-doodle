@@ -24,8 +24,13 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
+        - name: DEPLOYMENT_ENVIRONMENT_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: deployment-env
+              key: DEPLOYMENT_ENVIRONMENT_NAME
         - name: OTEL_RESOURCE_ATTRIBUTES
-          value: k8s.pod.uid=$(POD_UID),service.instance.id=$(POD_NAME),host.name=$(POD_NAME)
+          value: k8s.pod.uid=$(POD_UID),service.instance.id=$(POD_NAME),host.name=$(POD_NAME),deployment.environment.name=$(DEPLOYMENT_ENVIRONMENT_NAME)
         - name: OTEL_SERVICE_NAME
           value: frontend-otel
         - name: OTEL_EXPORTER_OTLP_ENDPOINT
