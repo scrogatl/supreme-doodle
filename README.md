@@ -89,6 +89,11 @@ export NEW_RELIC_LICENSE_KEY=your-license-key
 docker compose -f docker-compose.yml -f docker-compose.newrelic.yml up -d --build
 ```
 
+To add a suffix to every New Relic app name (for example `doodle-world-test`), set `NR_APP_NAME_SUFFIX` in the shell or in `docker/.env`:
+```bash
+export NR_APP_NAME_SUFFIX=-test
+```
+
 **For local build** 
 
 Place docker-compose.yml in parent directory (above) the source repos and run
