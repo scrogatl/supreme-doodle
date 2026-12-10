@@ -81,6 +81,14 @@ cd docker
 docker compose up -d 
 ```
 
+**Local Docker with the New Relic agent** (sends straight to New Relic, no collector)
+
+From the `docker` directory:
+```bash
+export NEW_RELIC_LICENSE_KEY=your-license-key
+docker compose -f docker-compose.yml -f docker-compose.newrelic.yml up -d --build
+```
+
 **For local build** 
 
 Place docker-compose.yml in parent directory (above) the source repos and run
