@@ -30,7 +30,7 @@ spec:
               name: deployment-env
               key: DEPLOYMENT_ENVIRONMENT_NAME
         - name: OTEL_RESOURCE_ATTRIBUTES
-          value: k8s.pod.uid=$(POD_UID),service.instance.id=$(POD_NAME),host.name=$(POD_NAME),deployment.environment.name=$(DEPLOYMENT_ENVIRONMENT_NAME)
+          value: k8s.pod.uid=$(POD_UID),service.instance.id=$(POD_NAME),host.name=$(POD_NAME),deployment.environment.name=$(DEPLOYMENT_ENVIRONMENT_NAME),tags.environment=$(DEPLOYMENT_ENVIRONMENT_NAME)
         # The Ruby OTLP exporter only speaks HTTP/protobuf, so use the collector's 4318 port.
         - name: OTEL_EXPORTER_OTLP_ENDPOINT
           value: http://nr-k8s-otel-collector-gateway.newrelic.svc.cluster.local:4318
