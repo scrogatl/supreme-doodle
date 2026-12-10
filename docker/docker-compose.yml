@@ -45,8 +45,8 @@ services:
       - SHARD=docker-local
       - WEATHER_HOST=weather
       - PYTHONUNBUFFERED=1
-      - ERROR_THRESH=1
-      - WEATHER_THRESH=1
+      - ERROR_THRESH=15
+      - WEATHER_THRESH=50
       # - OTEL_EXPORTER_OTLP_HEADERS=api-key=${NEW_RELIC_LICENSE_KEY}
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
 
@@ -103,6 +103,10 @@ services:
         - extra_ca
     image: doodle-weather-java:plain
     container_name: weather-java
+    networks:
+      default:
+        aliases:
+          - weather
     environment:
       - NEW_RELIC_APP_NAME=doodle-weather-java${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
