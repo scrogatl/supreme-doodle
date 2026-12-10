@@ -1,11 +1,6 @@
 services:
   world-ruby:
-    build:
-      context: ../../gitops-doodle-world-ruby
-      target: plain
-      secrets:
-        - extra_ca
-    image: doodle-world-ruby:plain
+    image: ghcr.io/scrogatl/doodle-world-ruby:plain
     container_name: world-ruby
     environment: 
       - SHARD=docker-local
@@ -13,12 +8,7 @@ services:
 
 
   world:
-    build:
-      context: ../../gitops-doodle-world
-      target: plain
-      secrets:
-        - extra_ca
-    image: doodle-world:plain
+    image: ghcr.io/scrogatl/doodle-world:plain
     container_name: world
     environment: 
       - SHARD=docker-local
@@ -31,12 +21,7 @@ services:
     # command: newrelic-admin run-program flask run --host=0.0.0.0 -p 5002
 
   hello:
-    build:
-      context: ../../gitops-doodle-hello
-      target: plain
-      secrets:
-        - extra_ca
-    image: doodle-hello:plain
+    image: ghcr.io/scrogatl/doodle-hello:plain
     container_name: hello
     environment: 
       - SHARD=docker-local
@@ -48,12 +33,7 @@ services:
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
 
   frontend:
-    build:
-      context: ../../gitops-doodle-frontend
-      target: plain
-      secrets:
-        - extra_ca
-    image: doodle-frontend:plain
+    image: ghcr.io/scrogatl/doodle-frontend:plain
     container_name: frontend  
     environment: 
       - HELLO_HOST=hello
@@ -68,12 +48,7 @@ services:
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
 
   weather:
-    build:
-      context: ../../gitops-doodle-weather
-      target: plain
-      secrets:
-        - extra_ca
-    image: doodle-weather:plain
+    image: ghcr.io/scrogatl/doodle-weather:plain
     container_name: weather
     environment:
       - SHARD=docker-local
@@ -91,12 +66,7 @@ services:
         condition: service_healthy
 
   weather-java:
-    build:
-      context: ../../gitops-doodle-weather-java
-      target: plain
-      secrets:
-        - extra_ca
-    image: doodle-weather-java:plain
+    image: ghcr.io/scrogatl/doodle-weather-java:plain
     container_name: weather-java
     environment:
       - SHARD=docker-local
@@ -143,11 +113,7 @@ services:
       retries: 60
   
   loadgen:
-    build:
-      context: ../../gitops-doodle-loadgen
-      secrets:
-        - extra_ca
-    image: doodle-loadgen:local
+    image: ghcr.io/scrogatl/doodle-loadgen:latest
     environment: 
       - F_HOST=frontend
       - WORLD_HOST=world
@@ -157,12 +123,7 @@ services:
 
   # Browser demo UI: http://localhost:5300
   ui:
-    build:
-      context: ../../gitops-doodle-ui
-      target: plain
-      secrets:
-        - extra_ca
-    image: doodle-ui:plain
+    image: ghcr.io/scrogatl/doodle-ui:plain
     container_name: ui
     ports:
       - "5300:5300"
