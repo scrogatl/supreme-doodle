@@ -8,6 +8,7 @@ services:
     image: doodle-world-ruby:plain
     container_name: world-ruby
     environment: 
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - NEW_RELIC_APP_NAME=doodle-world-ruby${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
@@ -22,6 +23,7 @@ services:
     image: doodle-world:plain
     container_name: world
     environment: 
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - NEW_RELIC_APP_NAME=doodle-world${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - PYTHONUNBUFFERED=1
@@ -41,6 +43,7 @@ services:
     image: doodle-hello:plain
     container_name: hello
     environment: 
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - NEW_RELIC_APP_NAME=doodle-hello${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - WEATHER_HOST=weather
@@ -59,6 +62,7 @@ services:
     image: doodle-frontend:plain
     container_name: frontend  
     environment: 
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - NEW_RELIC_APP_NAME=doodle-frontend${NR_APP_NAME_SUFFIX:-}
       - HELLO_HOST=hello
       - WPORT=5002
@@ -80,6 +84,7 @@ services:
     image: doodle-weather:plain
     container_name: weather
     environment:
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - NEW_RELIC_APP_NAME=doodle-weather${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
@@ -108,6 +113,7 @@ services:
         aliases:
           - weather
     environment:
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - NEW_RELIC_APP_NAME=doodle-weather-java${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
@@ -159,6 +165,7 @@ services:
         - extra_ca
     image: doodle-loadgen:local
     environment: 
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - F_HOST=frontend
       - WORLD_HOST=world
       - SLEEP_TIME=16000
@@ -177,6 +184,7 @@ services:
     ports:
       - "5300:5300"
     environment:
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=docker-ebpf-${HOST_ABBREV:-local}
       - FRONTEND_URL=http://frontend:5000
       - HELLO_URL=http://hello:5001
       - WEATHER_URL=http://weather:5100
