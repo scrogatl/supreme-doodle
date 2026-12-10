@@ -2,43 +2,47 @@
 # straight to New Relic (no collector). Usage:
 #   export NEW_RELIC_LICENSE_KEY=...
 #   docker compose -f docker-compose.yml -f docker-compose.newrelic.yml up -d --build
+#
+# Optional: NR_APP_NAME_SUFFIX is appended to every service's New Relic app name.
+# With NR_APP_NAME_SUFFIX=-test, doodle-world becomes doodle-world-test. Leave it
+# unset to keep the default names. Set it in the shell or in docker/.env.
 services:
   world:
     build:
       target: newrelic
     image: doodle-world:newrelic
     environment:
-      - NEW_RELIC_APP_NAME=doodle-world
+      - NEW_RELIC_APP_NAME=doodle-world${NR_APP_NAME_SUFFIX:-}
   world-ruby:
     build:
       target: newrelic
     image: doodle-world-ruby:newrelic
     environment:
-      - NEW_RELIC_APP_NAME=doodle-world-ruby
+      - NEW_RELIC_APP_NAME=doodle-world-ruby${NR_APP_NAME_SUFFIX:-}
   hello:
     build:
       target: newrelic
     image: doodle-hello:newrelic
     environment:
-      - NEW_RELIC_APP_NAME=doodle-hello
+      - NEW_RELIC_APP_NAME=doodle-hello${NR_APP_NAME_SUFFIX:-}
   frontend:
     build:
       target: newrelic
     image: doodle-frontend:newrelic
     environment:
-      - NEW_RELIC_APP_NAME=doodle-frontend
+      - NEW_RELIC_APP_NAME=doodle-frontend${NR_APP_NAME_SUFFIX:-}
   weather:
     build:
       target: newrelic
     image: doodle-weather:newrelic
     environment:
-      - NEW_RELIC_APP_NAME=doodle-weather
+      - NEW_RELIC_APP_NAME=doodle-weather${NR_APP_NAME_SUFFIX:-}
   weather-java:
     build:
       target: newrelic
     image: doodle-weather-java:newrelic
     environment:
-      - NEW_RELIC_APP_NAME=doodle-weather-java
+      - NEW_RELIC_APP_NAME=doodle-weather-java${NR_APP_NAME_SUFFIX:-}
 
   # Infrastructure agent running only the MySQL integration (see newrelic/nri-mysql.yml).
   newrelic-infra:

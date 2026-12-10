@@ -1,0 +1,31 @@
+# Pull the published images from ghcr.io instead of building from the sibling
+# repos. Layer it over the base file; the base keeps the build contexts:
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+#
+# `build: !reset null` removes the build section for that service, so Compose
+# pulls the image instead of building it. Requires Compose v2.24 or newer.
+services:
+  world-ruby:
+    image: ghcr.io/scrogatl/doodle-world-ruby:plain
+    build: !reset null
+  world:
+    image: ghcr.io/scrogatl/doodle-world:plain
+    build: !reset null
+  hello:
+    image: ghcr.io/scrogatl/doodle-hello:plain
+    build: !reset null
+  frontend:
+    image: ghcr.io/scrogatl/doodle-frontend:plain
+    build: !reset null
+  weather:
+    image: ghcr.io/scrogatl/doodle-weather:plain
+    build: !reset null
+  weather-java:
+    image: ghcr.io/scrogatl/doodle-weather-java:plain
+    build: !reset null
+  ui:
+    image: ghcr.io/scrogatl/doodle-ui:plain
+    build: !reset null
+  loadgen:
+    image: ghcr.io/scrogatl/doodle-loadgen:latest
+    build: !reset null

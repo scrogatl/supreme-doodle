@@ -8,6 +8,7 @@ services:
     image: doodle-world-ruby:plain
     container_name: world-ruby
     environment: 
+      - NEW_RELIC_APP_NAME=doodle-world-ruby${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
 
@@ -21,6 +22,7 @@ services:
     image: doodle-world:plain
     container_name: world
     environment: 
+      - NEW_RELIC_APP_NAME=doodle-world${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - PYTHONUNBUFFERED=1
       - OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp.nr-data.net
@@ -39,6 +41,7 @@ services:
     image: doodle-hello:plain
     container_name: hello
     environment: 
+      - NEW_RELIC_APP_NAME=doodle-hello${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - WEATHER_HOST=weather
       - PYTHONUNBUFFERED=1
@@ -56,6 +59,7 @@ services:
     image: doodle-frontend:plain
     container_name: frontend  
     environment: 
+      - NEW_RELIC_APP_NAME=doodle-frontend${NR_APP_NAME_SUFFIX:-}
       - HELLO_HOST=hello
       - WPORT=5002
       - WORLD_HOST=world
@@ -76,6 +80,7 @@ services:
     image: doodle-weather:plain
     container_name: weather
     environment:
+      - NEW_RELIC_APP_NAME=doodle-weather${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
       - DB_HOST=mysql
@@ -99,6 +104,7 @@ services:
     image: doodle-weather-java:plain
     container_name: weather-java
     environment:
+      - NEW_RELIC_APP_NAME=doodle-weather-java${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
       - DB_HOST=mysql
