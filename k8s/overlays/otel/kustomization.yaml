@@ -48,3 +48,8 @@ patches:
   target:
     kind: Service
     name: doodle-frontend
+configMapGenerator:
+  - name: deployment-env
+    namespace: supreme-doodle
+    literals:
+      - DEPLOYMENT_ENVIRONMENT_NAME=otel-test
