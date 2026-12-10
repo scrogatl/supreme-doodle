@@ -75,11 +75,51 @@ helm upgrade newrelic-bundle newrelic/nri-bundle -n newrelic --reuse-values \
   --set 'newrelic-infrastructure.integrations.mysql-config\.yml=null'
 ```
 
-### Deploy on local Docker  ###
-```
+### Deploy on local Docker
+
+Run everything below from the `docker` directory.
+
+**Default: build the images locally from source**
+
+This is the default. The compose file builds each service from a sibling
+checkout, so clone these repos into the same parent folder as `supreme-doodle`:
+
+- `gitops-doodle-frontend`
+- `gitops-doodle-hello`
+- `gitops-doodle-world`
+- `gitops-doodle-world-ruby`
+- `gitops-doodle-weather`
+- `gitops-doodle-weather-java`
+- `gitops-doodle-ui`
+- `gitops-doodle-loadgen`
+
+Requirements:
+
+- Docker with Compose v2.24 or newer (`docker compose version`).
+- The sibling repos above, at `../../gitops-doodle-*` relative to `docker/`.
+- Optional: on a network that intercepts TLS, point `EXTRA_CA_FILE` at your CA PEM so builds trust it:
+  ```bash
+  export EXTRA_CA_FILE=$PWD/certs/extra-ca.pem
+  ```
+
+```bash
 cd docker
-docker compose up -d 
+docker compose up -d --build
 ```
+
+**Alternative: pull the published images from ghcr.io**
+
+No sibling repos or local builds are needed. The `docker-compose.ghcr.yml`
+override swaps every service to its published image (`:plain`, and `:latest`
+for loadgen):
+
+```bash
+cd docker
+docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+```
+
+The override needs Compose v2.24 or newer too. If the ghcr packages are private,
+run `docker login ghcr.io` first.
 
 **Local Docker with the New Relic agent** (sends straight to New Relic, no collector)
 
@@ -92,13 +132,6 @@ docker compose -f docker-compose.yml -f docker-compose.newrelic.yml up -d --buil
 To add a suffix to every New Relic app name (for example `doodle-world-test`), set `NR_APP_NAME_SUFFIX` in the shell or in `docker/.env`:
 ```bash
 export NR_APP_NAME_SUFFIX=-test
-```
-
-**For local build** 
-
-Place docker-compose.yml in parent directory (above) the source repos and run
-```
-docker compose build 
 ```
 
 ### Deploy on K8S
