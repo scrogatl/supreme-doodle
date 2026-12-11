@@ -27,9 +27,6 @@ services:
       - NEW_RELIC_APP_NAME=doodle-world${NR_APP_NAME_SUFFIX:-}
       - SHARD=docker-local
       - PYTHONUNBUFFERED=1
-      - OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp.nr-data.net
-      - OTEL_EXPORTER_OTLP_HEADERS=api-key=
-      - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf 
       - NEW_RELIC_LICENSE_KEY=${NEW_RELIC_LICENSE_KEY}
     # command: opentelemetry-instrument --logs_exporter otlp flask run --debugger --host=0.0.0.0 -p 5002
     # command: newrelic-admin run-program flask run --host=0.0.0.0 -p 5002
